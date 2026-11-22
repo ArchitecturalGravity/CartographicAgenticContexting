@@ -1,0 +1,13 @@
+DirectoryStructure:
+"""
+root/
+└── docs/
+    └── AGENTS_files/
+        ├── maps/
+        └── routes/
+"""
+
+DirectoryTopology:
+- Atlas location: /docs/AGENTS_files/
+- Map location: /docs/AGENTS_files/maps
+- Route location: /docs/AGENTS_files/routes

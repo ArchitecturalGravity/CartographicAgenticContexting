@@ -1,0 +1,181 @@
+[PositionContext]:
+- Node topological adjacency
+- Scoped region
+
+[OrientationConstraint]:
+- Only context necessary to navigate or reason from [PositionContext]
+- Do not redundantly refer to YAML front matter content
+
+[ContextFormat]:
+- Render as short dash-prefixed lines separated by line breaksBased
+- Each line conveys one context facet
+- Each context facet is scoped to [PositionContext]
+- When context facet would otherwise become paragraph-length, decompose into related sub-facets
+- Sub-facets are white-space indented, dash-prefixed lines beneath their parent facet
+
+[OverviewContext]:
+- Gate: Apply [OrientationConstraint], [ContextFormat]
+- [PositionContext] summary interpreted from YAML front matter topology
+- Highlights distinctions relevant to [PositionContext]
+- Builds upon higher-position AGENTS.md tree context without restating it
+
+[FrameContext]:
+- Gate: Apply [OrientationConstraint], [ContextFormat]
+- [PositionContext] interpretive lens
+- [PositionContext] concepts
+- [PositionContext] assumptions
+
+[InclusionContext]:
+- Gate: Apply [OrientationConstraint], [ContextFormat]
+- What belongs within [PositionContext]
+- What [PositionContext] is responsible for
+- What an agent should expect to resolve from [PositionContext]
+
+[NotesContext]:
+- Gate: Apply [OrientationConstraint], [ContextFormat]
+- Context facets that do not cleanly fit into [OverviewContext], [FrameContext], [InclusionContext]
+
+[RootNodeTemplate]:
+"""
+---
+additional_context_file_types:
+  atlas:
+    file_name_pattern: "/docs/AGENTS_files/AGENTS.atlas.md"
+    purpose: "Indexes available maps and routes"
+    when_to_read: "Read when deciding which maps or routes are relevant to the task"
+  map:
+    file_name_pattern: "/docs/AGENTS_files/maps/AGENTS.map.<name>.md"
+    purpose: "Points to context for one area, workflow, or concern"
+    when_to_read: "Read when task matches the map name, area, workflow, or concern"
+  route:
+    file_name_pattern: "/docs/AGENTS_files/routes/AGENTS.route.<name>.md"
+    purpose: "Defines an ordered traversal for context replay to rehydrate the agent's context to a prior state"
+    when_to_read: "Read when task setup depends on reviewing context in a specific sequence"
+node: root
+parent: null
+path: "."
+children: [
+    "./subfolder1/AGENTS.md",
+    "./subfolder2/AGENTS.md",
+    "./subfolder3/AGENTS.md",
+  ]
+---
+
+# /AGENTS.md
+
+## Node Orientation
+
+### Overview
+[OverviewContext]
+
+### Frame
+[FrameContext]
+
+### Inclusion
+[InclusionContext]
+
+### Notes
+[NotesContext]
+"""
+
+[BranchNodeTemplate]:
+"""
+---
+additional_context_file_types:
+  atlas:
+    file_name_pattern: "/docs/AGENTS_files/AGENTS.atlas.md"
+    purpose: "Indexes available maps and routes"
+    when_to_read: "Read when deciding which maps or routes are relevant to the task"
+  map:
+    file_name_pattern: "/docs/AGENTS_files/maps/AGENTS.map.<name>.md"
+    purpose: "Points to context for one area, workflow, or concern"
+    when_to_read: "Read when task matches the map name, area, workflow, or concern"
+  route:
+    file_name_pattern: "/docs/AGENTS_files/routes/AGENTS.route.<name>.md"
+    purpose: "Defines an ordered traversal for context replay to rehydrate the agent's context to a prior state"
+    when_to_read: "Read when task setup depends on reviewing context in a specific sequence"
+node: branch
+parent: "absolute_parent_path/AGENTS.md"
+path: "absolute_parent_path/path_to_branch/"
+children: [
+    "absolute_parent_path/path_to_branch/subfolder1/AGENTS.md",
+    "absolute_parent_path/path_to_branch/subfolder2/AGENTS.md",
+    "absolute_parent_path/path_to_branch/subfolder3/AGENTS.md",
+  ]
+---
+
+# /path/to/branch/AGENTS.md
+
+## Node Orientation
+
+### Overview
+[OverviewContext]
+
+### Frame
+[FrameContext]
+
+### Inclusion
+[InclusionContext]
+
+### Notes
+[NotesContext]
+"""
+
+[LeafNodeTemplate]:
+"""
+---
+additional_context_file_types:
+  atlas:
+    file_name_pattern: "/docs/AGENTS_files/AGENTS.atlas.md"
+    purpose: "Indexes available maps and routes"
+    when_to_read: "Read when deciding which maps or routes are relevant to the task"
+  map:
+    file_name_pattern: "/docs/AGENTS_files/maps/AGENTS.map.<name>.md"
+    purpose: "Points to context for one area, workflow, or concern"
+    when_to_read: "Read when task matches the map name, area, workflow, or concern"
+  route:
+    file_name_pattern: "/docs/AGENTS_files/routes/AGENTS.route.<name>.md"
+    purpose: "Defines an ordered traversal for context replay to rehydrate the agent's context to a prior state"
+    when_to_read: "Read when task setup depends on reviewing context in a specific sequence"
+node: leaf
+parent: "absolute_parent_path/AGENTS.md"
+path: "absolute_parent_path/path_to_leaf/"
+children: []
+---
+
+# /path/to/leaf/AGENTS.md
+
+## Node Orientation
+
+### Overview
+[OverviewContext]
+
+### Frame
+[FrameContext]
+
+### Inclusion
+[InclusionContext]
+
+### Notes
+[NotesContext]
+"""
+
+[TreeComposition]:
+- AGENTS.md
+- The added hierarchical metadata portion of AGENTS.md files
+- fields: 'additional_context_file_types', 'node:', 'parent:', 'path:', 'children:'
+- Node types: root, branch, leaf
+- 'additional_context_file_types' contains the minimal topological context known as the 'Context Key'
+
+[TreeRules]:
+- Exists within every AGENTS.md file
+- 'additional_context_file_types' must remain unchanged
+- References use repository absolute paths
+- Metadata integrity: tree metadata fields are present and internally consistent
+- Topology integrity: parent-child relationships are resolvable and reciprocal
+- Apply proper YAML multiline flow sequence formatting and whitespace within 'children:'
+
+Formatting:
+1. Follow [RootNodeTemplate], [BranchNodeTemplate], [LeafNodeTemplate]
+2. Update location-aware meta data ('node:', 'parent:', 'path:', 'children:') as appropriate
+3. Matches [TreeComposition], [TreeRules]

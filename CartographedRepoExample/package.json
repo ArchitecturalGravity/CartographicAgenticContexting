@@ -1,0 +1,16 @@
+{
+  "name": "cartographic-agentic-contexting-example-repo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small Node.js monorepo sample with scoped API, web, database, observability, billing, and UI contexts.",
+  "main": "apps/api/src/server.js",
+  "scripts": {
+    "start": "node apps/api/src/server.js",
+    "check": "node scripts/check-syntax.js",
+    "test": "node --test",
+    "verify": "npm run check && npm run test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

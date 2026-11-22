@@ -1,0 +1,59 @@
+Import:
+- [Standard]
+- [Tree]
+- [Map]
+- [Route]
+- [Atlas]
+
+[TreeGeneration]:
+- Use [Tree] shape for scope and inheritance
+
+[NodePathList]: []
+
+[TreeFlow]:
+1. Apply [TreeGeneration] to the current node
+2. Observe current node child paths and add them into [NodePathList]
+3. Stop if [NodePathList] is empty
+4. Choose the next node path in [NodePathList] ↳
+  - Prefer child path of current node
+  - Otherwise choose most recently added remaining node path
+5. Remove chosen path from [NodePathList]
+6. Move into chosen path node
+7. Apply [TreeFlow]
+
+[TreeOrchestration]:
+1. Begin at project root by default
+2. Run [TreeFlow] until [NodePathList] exhausted
+
+[MapGeneration]:
+- Use [Map] shape for grouped references where order does not matter
+- Maintain contextual validity after modification
+
+[MapFlow]:
+1. Traverse across [TreeOrchestration] to derive [MapGeneration]
+2. Create [Map] where missing
+3. Modify existing maps as necessary
+
+[RouteGeneration]:
+- Use [Route] shape for repeated tasks where order matters
+- Modified [Route] files still prime the intended repeated task in numeric sequence
+- Remove [Route] steps that do not materially contribute to the outcome
+- Maintain contextual validity after modification
+
+[RouteFlow]:
+1. Traverse across [TreeOrchestration] to derive [RouteGeneration]
+2. Create [Route] where missing
+3. Modify existing routes as necessary
+
+[AtlasGeneration]:
+- Use [Atlas] shape to centralize [Map] and [Route] discovery
+
+[AtlasFlow]:
+- Generate or modify atlas based on [MapGeneration] and [RouteGeneration]
+
+Task:
+1. Apply [Standard]
+2. Run [TreeOrchestration]
+3. Run [MapFlow]
+4. Run [RouteFlow]
+5. Run [AtlasFlow]

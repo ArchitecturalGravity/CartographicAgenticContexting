@@ -1,0 +1,52 @@
+[RouteComposition]:
+- AGENTS.route.<name>.md
+- Ordered references for context replay by following route steps in numeric sequence to achieve a prior context state
+- Numerically keyed route steps containing explicit fields:
+  - 'read:' a reference to the target file, resource, url, etc. to read
+  - 'expected_context:' defines what knowledge should be obtained after reading
+  - 'step_reason:' defines why this step exists and why it appears at this position in the sequence
+  - 'task:' defines the concrete action/decision to perform using that step's context
+
+[RouteRules]:
+- Reference order matters
+- References use repository absolute paths
+- Include external references only when internal artifacts are insufficient
+- Apply proper YAML nested block mapping style and whitespace within 'route_steps:'
+
+[RouteConstraints]:
+- Keep route names tied to stable operating concerns
+- Keep files numerically ordered from broad constraints to narrow task context
+
+[RouteTemplate]:
+"""
+---
+route_created: "<YYYY-MM-DD>"
+route_replay_count: 0
+route_steps:
+  1:
+    read: "/AGENTS.md"
+    expected_context: "Repository-wide rules, context-file conventions, and global constraints"
+    step_reason: "Load the broadest applicable context before entering narrower subtrees"
+    task: "Identify global rules that apply before entering narrower context"
+
+  2:
+    read: "/apps/AGENTS.md"
+    expected_context: "Application-layer boundaries and separation rules for API and web concerns"
+    step_reason: "Load the parent application context before selecting a narrower app subtree"
+    task: "Determine whether the change belongs in API, web, or shared app context"
+
+  3:
+    read: "/apps/api/AGENTS.md"
+    expected_context: "API-specific implementation boundaries, handler expectations, and validation requirements"
+    step_reason: "Load API-local constraints before inspecting implementation files"
+    task: "Identify required handler, contract, and test constraints for the requested change"
+---
+
+# AGENTS.route.<name>.md
+
+This route rebuilds context state in numeric sequence for <repeated task>.
+"""
+
+Formatting:
+1. Follow [RouteTemplate]
+2. Matches [RouteComposition], [RouteRules], [RouteConstraints]

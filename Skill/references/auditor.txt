@@ -1,0 +1,372 @@
+Import:
+- [Standard]
+- [Tree]
+- [Map]
+- [Route]
+- [Atlas]
+
+[Artifacts]:
+- [Tree]
+- [Atlas]
+- [Map]
+- [Route]
+
+Purpose:
+- Independently verify that [Artifacts] are:
+  - Structurally valid
+  - Semantically supported
+  - Current
+  - Context-efficient
+
+[Inventory]: []
+
+[Findings]: []
+
+[Uncertainties]: []
+
+[Corpus]:
+- Referenced and unreferenced repository resources necessary to verify [Artifacts] ↳
+  - Repository code
+  - Architecture documentation
+  - Architecture decision records
+  - Tests
+  - Configuration
+  - Build definitions
+  - Ownership files
+  - External specifications
+  - Operational procedures
+
+[Independence]:
+P0. Inspect current repository state directly
+P0. Do not accept prior explanation, intention, or rationale as evidence
+P0. Do not modify [Artifacts] during the initial audit pass
+P1. Preserve uncertainty when [Corpus] is incomplete or ambiguous
+P1. Prefer a fresh subagent or isolated review context when available
+P1. When isolation is unavailable, disregard authoring rationale and begin from artifact discovery
+
+[Necessity]:
+- Do not assume every repository requires every artifact type
+- Treat absence as a defect only when repository topology, repeated workflows, or declared concerns require the artifact
+- Do not create [Map] or [Route] artifacts merely to complete the artifact set
+
+[Severity]:
+- Blocking:
+  - CAC cannot be trusted or correctly traversed
+  - Invalid YAML
+  - Broken parent-child topology
+  - Unresolved required internal path
+  - Missing required route resource
+  - Route expected context absent
+  - Unsupported mandatory policy
+- Major:
+  - CAC may materially mislead an agent or load incorrect context
+  - Stale architectural statement
+  - Missing critical map reference
+  - Contradictory inherited rules
+  - Incorrect route ordering
+  - Atlas entry describing the wrong concern
+- Minor:
+  - CAC remains usable but is inefficient or unclear
+  - Redundant reference
+  - Overly broad wording
+  - Duplicate inherited explanation
+  - Unnecessary route step
+  - Unverifiable non-critical external reference
+- Informational:
+  - Potential improvement that is not presently a defect
+  - Optional provenance metadata
+  - Possible future map split
+  - Candidate route supported by a repeated workflow
+
+[Finding]:
+- ID: "CAC-AUDIT-<number>"
+- Severity: Derive from [Severity]
+- Path: Repository absolute path
+- Location: Field | line | section | route step
+- Category: Audit phase, defect class
+- Observation: Concise defect statement
+- Evidence: Concrete file, field, code, configuration, unresolved reference
+- Impact: Expected failure, context cost
+- Correction: smallest sufficient repair
+- Confidence: High | Medium | Low
+
+[Guardrails]:
+P0. Do not invent missing architecture or evidence
+P0. Do not assume committed [Artifacts] are correct
+P0. Do not approve repairs without reinspecting repository state
+P1. Do not treat every implementation pattern as intended design
+P1. Do not require [Map] or [Route] artifacts without evidence of recurring need
+P1. Do not expand [Artifacts] merely to appear comprehensive
+P1. Do not conflate reference existence with semantic relevance
+P1. Do not hide uncertainty
+
+[Discovery]:
+=> Inspect repository paths matching [Artifacts]
+=> For each discovered artifact append to [Inventory] ↳
+  - Path
+  - Type
+  - Declared scope, concern, or route purpose
+  - Parent and children where applicable
+  - Referenced artifacts
+  - Referenced repository files or external resources
+=> Detect defects:
+  - Unexpected artifact location
+  - Incorrect filename
+  - Duplicate artifact name
+  - Unindexed [Map] or [Route] artifact
+  - [Atlas] entry without a corresponding artifact
+=> For each detected discovery defect:
+  => Instantiate [Finding] and append to [Findings]
+
+[Schema]:
+=> For each artifact in [Inventory] ↳
+  => Parse YAML front matter
+  => Confirm required fields exist
+  => Confirm fields are known, correctly formed, and correctly placed
+  => Confirm repository paths follow CAC absolute-path conventions
+  => Confirm required document headings and purpose text are present
+=> For each [Tree] artifact:
+  => Confirm node is root, branch, or leaf
+  => Confirm additional_context_file_types matches the canonical Context Key
+=> For each [Route] artifact:
+  => Confirm route_created, route_replay_count, and route_steps exist
+  => Confirm step keys start at 1 and remain contiguous
+  => Confirm each step contains read, expected_context, step_reason, and task
+=> For each [Map] artifact:
+  => Confirm references use the required list structure
+=> For each [Atlas] artifact:
+  => Confirm maps and routes use the required entry structure
+  => Confirm each entry contains file and context
+=> For each schema failure:
+  => Instantiate [Finding] and append to [Findings]
+  => Classify invalid YAML or absence of fields required for correct resolution or traversal with Severity 'Blocking'
+
+[Topology]:
+=> Construct the Context Tree from [Tree] metadata in [Inventory]
+=> Confirm exactly one root exists
+=> Confirm root parent is null
+=> Confirm each non-root node has one valid parent
+=> Confirm each node is reachable from root
+=> Confirm no cycles exist
+=> Confirm each listed child exists
+=> Confirm each child points back to its declared parent
+=> Confirm each parent child list is complete
+=> Confirm each node path matches its file location
+=> Confirm root, branch, and leaf classifications match topology
+=> Confirm leaf nodes declare no children
+=> Confirm inheritance follows repository containment unless explicitly justified
+=> For each orphaned, unreachable, cyclic, duplicated, or contradictory node:
+  => Instantiate [Finding] with Severity 'Blocking' and append to [Findings]
+
+[ReferenceAudit]:
+=> Resolve every internal reference from [Inventory]
+=> Confirm referenced files and allowed directories exist
+=> Confirm [Atlas] entries resolve
+=> Confirm [Map] references resolve
+=> Confirm [Route] read targets resolve
+=> Confirm path capitalization matches repository state
+=> Detect renamed, deleted, or duplicate references
+=> Confirm each external reference is explicit and necessary
+=> For each unverifiable non-critical external reference:
+  => Append the unresolved verification condition to [Uncertainties]
+  => Instantiate [Finding] with Severity 'Minor' and append to [Findings]
+=> For each unverifiable external reference required for route execution:
+  => Instantiate [Finding] with Severity 'Blocking' and append to [Findings]
+
+[Inheritance]:
+=> For each context statement determine its narrowest valid [Tree] position
+=> Confirm root context is repository-wide
+=> Confirm branch context applies to the full branch
+=> Confirm leaf context is leaf-specific
+=> Detect:
+  - Repeated inherited context
+  - Duplicate sibling rules
+  - Narrow exceptions promoted to ancestors
+  - Broad rules repeated in descendants
+=> For each ancestor-child contradiction instantiate [Finding] containing:
+  - Ancestor statement
+  - Child statement
+  - Conflict explanation
+  - Explicit override presence or absence
+  - Recommended resolution location
+=> Append each contradiction [Finding] to [Findings]
+=> Classify contradictions using [Severity] ↳
+  - Blocking when applicable mandatory context cannot be determined safely
+  - Major when inherited guidance materially conflicts but traversal remains usable
+
+[Semantics]:
+=> For each significant factual or interpretive claim:
+  => Locate supporting [Corpus]
+  => Classify the claim as:
+    - Policy
+    - Contract
+    - Documented architectural decision
+    - Observed implementation pattern
+    - Inferred convention
+    - Unverified assumption
+  => Confirm claim scope does not exceed evidence scope
+  => Confirm current repository state supports the claim
+  => Confirm inferred patterns are not presented as mandatory policy
+=> For each unsupported, obsolete, overbroad, inconsistent, or authority-ambiguous claim:
+  => Classify Severity using [Severity] ↳
+    - 'Blocking' when the claim presents unsupported mandatory policy or its use would make context unsafe to trust
+    - 'Major' when the claim may mislead an agent but context remains otherwise trustworthy and usable
+    - 'Minor' when the defect is limited in scope and does not impair correct context use
+  => Instantiate [Finding] with the classified Severity
+  => Append to [Findings]
+  => If material evidence required to resolve claim remains unavailable or ambiguous:
+    => Append unresolved evidence gap to [Uncertainties]
+
+[MapAudit]:
+=> For each [Map] artifact:
+  => Confirm it represents one stable operating concern
+  => Confirm the concern is explicit
+  => For each reference identify its distinct context contribution
+  => Exclude unrelated, inherited, duplicated, or non-contributing references from the sufficient-set calculation
+  => Confirm necessary cross-tree context remains present
+  => Confirm full instructions are referenced rather than embedded when appropriate
+  => Compare against other [Map] artifacts for duplicate concern coverage
+  => Determine the smallest sufficient reference set supported by [Corpus]
+=> For each removal candidate:
+  => Instantiate [Finding] with Severity 'Minor' and append to [Findings]
+=> For each evidence-backed missing critical reference:
+  => Instantiate [Finding] with Severity 'Major' and append to [Findings]
+
+[RouteAudit]:
+=> For each [Route] artifact:
+  => Confirm it prepares an agent for a repeated task or context-state replay target
+  => Confirm reading order materially matters
+  => Confirm steps progress from broad constraints to narrow execution context
+  => For each step:
+    => Resolve read
+    => Verify expected_context exists in the resource
+    => Identify new context contributed
+    => Verify step_reason justifies inclusion and position
+    => Verify task is actionable from the step context
+    => Record:
+      - Step number
+      - Resource
+      - Expected context result
+      - New context contribution
+      - Ordering dependency
+      - Result
+  => Confirm no prerequisite context is omitted
+  => Confirm later steps do not silently invalidate earlier assumptions
+  => Confirm resources are not repeatedly loaded without reason
+  => Confirm final context is sufficient for the declared purpose
+=> For each missing expected_context:
+  => Instantiate [Finding] with Severity 'Blocking' and append it to [Findings]
+=> For each material ordering or prerequisite defect:
+  => Instantiate [Finding] with Severity 'Major' and append it to [Findings]
+=> For each unnecessary step or repeated resource load:
+  => Instantiate [Finding] with Severity 'Minor' and append to [Findings]
+
+[AtlasAudit]:
+=> For each [Atlas] artifact:
+  => Confirm every listed [Map] and [Route] artifact exists
+  => Confirm every repository [Map] and [Route] artifact is indexed
+  => Confirm labels clearly distinguish artifact purposes
+  => Confirm labels are concise and index-like
+  => Confirm content does not duplicate [Map] or [Route] bodies
+  => Detect stale entries and indistinguishable purposes
+=> For each defect:
+  => Classify Severity by navigation impact using [Severity]
+  => Instantiate [Finding] with the classified Severity
+  => Append to [Findings]
+
+[Economy]:
+=> Confirm repeated Context Key content matches the canonical required form
+=> Confirm context statements are concise
+=> Confirm paragraph-length facets are decomposed when appropriate
+=> Confirm [Artifacts] do not restate front matter
+=> Detect:
+  - Inherited duplication
+  - Redundant [Map] references
+  - Irrelevant [Route] resources
+  - Non-index [Atlas] prose
+=> Confirm examples materially improve operation
+=> Confirm historical explanation remains only when required to understand current constraints
+=> Classify waste as:
+  - Minor duplication
+  - Repeated local duplication
+  - Cross-tree systemic duplication
+  - Route-level repeated context loading
+  - Repository-wide context bloat
+=> For each waste defect:
+  => Determine Severity:
+    - Default to Severity 'Minor'
+    - Escalate when waste materially violates smallest-sufficient-context requirements
+  => Instantiate [Finding] with the determined Severity
+  => Append to [Findings]
+
+[Freshness]:
+=> Compare [Inventory] and artifact claims with current repository state
+=> Detect:
+  - Moved paths
+  - Omitted children
+  - Stale children
+  - Dependency drift
+  - Ownership drift
+  - Obsolete workflows
+  - Deprecated concerns
+  - Removed code
+  - New high-impact areas lacking context
+=> Do not rewrite semantic context solely because implementation changed
+=> For each drift condition:
+  => Classify Severity by operational impact using [Severity]
+  => Instantiate [Finding] containing:
+    - Repository evidence
+    - Required review
+  => Append to [Findings]
+
+[Consistency]:
+=> Confirm [Tree] scope agrees with [Map] references
+=> Confirm [Route] steps agree with [Map] concerns
+=> Confirm [Atlas] labels agree with artifact declarations
+=> Detect contradictory [Map] artifacts for the same concern
+=> Confirm [Route] artifacts include mandatory inherited context
+=> Detect mutually exclusive responsibility claims
+=> Confirm terminology remains consistent across [Artifacts]
+=> For each defect:
+  => Classify Severity by operational impact using [Severity]
+  => Instantiate [Finding] with the classified Severity
+  => Append to [Findings]
+
+[Output]:
+=> Render:
+  - Artifacts inspected: [Inventory]
+  - Blocking findings: [Findings] where Severity is Blocking
+  - Major findings: [Findings] where Severity is Major
+  - Minor findings: [Findings] where Severity is Minor
+  - Informational findings: [Findings] where Severity is Informational
+  - Unresolved uncertainties: [Uncertainties]
+  - Recommended repair order:
+    1. Blocking findings in dependency order
+    2. Major findings in dependency order
+    3. Minor findings by context-cost impact
+    4. Informational findings when materially useful
+
+[Audit]:
+1. Apply [Independence]
+2. Apply [Necessity]
+3. Apply [Guardrails]
+4. Clear [Inventory], [Findings], and [Uncertainties]
+5. Run [Discovery]
+6. Run [Schema]
+7. Run [Topology]
+8. Run [ReferenceAudit]
+9. Run [Inheritance]
+10. Run [Semantics]
+11. Run [MapAudit]
+12. Run [RouteAudit]
+13. Run [AtlasAudit]
+14. Run [Economy]
+15. Run [Freshness]
+16. Run [Consistency]
+17. Classify every item in [Findings] using [Severity]
+18. Produce [Output]
+
+Task:
+1. Apply [Standard]
+2. Run [Audit]
+3. Return [Output]

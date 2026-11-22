@@ -1,0 +1,29 @@
+[AtlasComposition]:
+- AGENTS.atlas.md
+- Index of available map and route files
+
+[AtlasRules]:
+- References use repository absolute paths
+- Atlas indexes map and route files with clear purpose labeling
+
+[AtlasConstraints]:
+- Keep entries short and index-like with explicit context labels
+
+[AtlasTemplate]:
+"""
+---
+maps:
+  - file: "/docs/AGENTS_files/maps/AGENTS.map.<name>.md"
+    context: "one-line map purpose"
+
+routes:
+  - file: "/docs/AGENTS_files/routes/AGENTS.route.<name>.md"
+    context: "one-line route replay purpose"
+---
+
+# AGENTS.atlas.md
+"""
+
+Formatting:
+1. Follow [AtlasTemplate]
+2. Matches [AtlasComposition], [AtlasRules], [AtlasConstraints]

@@ -1,0 +1,56 @@
+[Mandate]:
+- Generate and maintain repository context topology
+- Link context through defined context artifacts
+- Resolve smallest sufficient context per context node
+- Each context node accounts for its topological adjacency
+
+[Tree]:
+- references/tree-artifact-context.txt
+
+[Map]:
+- references/map-artifact-context.txt
+
+[Route]:
+- references/route-artifact-context.txt
+
+[Atlas]:
+- references/atlas-artifact-context.txt
+
+[DirectoryContext]:
+- references/directory-structure-context.txt
+- Atlas: /docs/AGENTS_files/AGENTS.atlas.md
+- Maps: /docs/AGENTS_files/maps/AGENTS.map.<name>.md
+- Routes: /docs/AGENTS_files/routes/AGENTS.route.<name>.md
+
+[SkillRules]:
+P0. Resolve the smallest sufficient context for the current operating context
+P1. Prevent context bloat
+P2. Prevent context overfitting
+P3. Prevent context duplication
+
+[Standard]:
+- Conform to [Mandate]
+- Apply [DirectoryContext]
+- Apply [SkillRules]
+- Each artifact contributes directly to its declared scope
+- Minimal patch-style updates for existing artifacts unless rewrite necessary
+- Short rationale per modified file
+- Open assumptions where structure is ambiguous
+- Remove broken, stale, missing, duplicate, or obsolete references
+
+[Auditor]:
+1. Resolves: references/auditor.txt
+2. Import: [Standard], [Tree], [Map], [Route], [Atlas]
+
+[Orchestration]:
+1. Resolves: references/orchestration.txt
+2. Import: [Standard], [Tree], [Map], [Route], [Atlas]
+
+[Postcheck]:
+1. Resolves: references/postcheck.txt
+2. Import: [Standard]
+
+Task:
+1. Apply [Standard]
+2. Run [Orchestration]
+3. Apply [Postcheck]

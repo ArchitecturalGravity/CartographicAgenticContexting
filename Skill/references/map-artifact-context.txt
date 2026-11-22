@@ -1,0 +1,33 @@
+[MapComposition]:
+- AGENTS.map.<name>.md
+- A collection of context references for one operating concern
+
+[MapRules]:
+- Reference order does not matter
+- References use repository absolute paths
+- Include external references only when internal artifacts are insufficient
+- Apply proper YAML multiline flow sequence formatting and whitespace within 'references:'
+
+[MapConstraints]:
+- Keep map name tied to stable operating concerns
+- Keep references minimal to one concern
+
+[MapTemplate]:
+"""
+---
+references: [
+    "/AGENTS.md",
+    "/path/to/relevant/AGENTS.md",
+    "/path/to/related/AGENTS.md",
+    "https://external-spec.example",
+  ]
+---
+
+# AGENTS.map.<name>.md
+
+This map contains references for <operating concern>.
+"""
+
+Formatting:
+1. Follow [MapTemplate]
+2. Matches [MapComposition], [MapRules], [MapConstraints]

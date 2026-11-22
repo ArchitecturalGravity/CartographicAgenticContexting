@@ -1,0 +1,94 @@
+Import:
+- [Standard]
+
+Scope:
+- AGENTS.md
+- docs/AGENTS_files/maps/AGENTS.map.<name>.md
+- docs/AGENTS_files/routes/AGENTS.route.<name>.md
+- docs/AGENTS_files/AGENTS.atlas.md
+
+Context:
+- Use before finalizing cartographic artifact edits
+
+[Artifact]:
+- Tree:
+  - File: AGENTS.md
+  - Use for hierarchy, inheritance, or local scope rules
+- Map:
+  - File: AGENTS.map.<name>.md
+  - Use for grouped references where order is optional
+- Route:
+  - File: AGENTS.route.<name>.md
+  - Use for repeated tasks dependent on reading order
+- Atlas:
+  - File: AGENTS.atlas.md
+  - Use to expose discoverable maps and routes
+
+[DirectoryContext]:
+- references/directory-structure-context.md
+
+[ValidateTree]:
+- Each AGENTS.md contains 'node:', 'parent:', 'path:', 'children:'
+- 'node:' is root, branch, or leaf
+- Root parent is null
+- Non-root parent resolves to existing AGENTS.md
+- 'path:' matches current file location
+- Listed 'children:' exist
+- Listed 'children:' represent the complete set of the parent's children
+- Listed 'children:' references point back to current file as parent
+
+[ValidateMap]:
+- Concern is explicit in title and first sentence
+- Map file path follows docs/AGENTS_files/maps/AGENTS.map.<name>.md
+- References list is minimal and task-relevant
+- Each reference path or URL resolves
+- Full instructions are not embedded when better placed in tree nodes
+
+[ValidateRoute]:
+- Purpose states a repeated task or context-state replay target
+- Route file path follows docs/AGENTS_files/routes/AGENTS.route.<name>.md
+- Order moves from broad constraints to narrow execution context
+- Route entries are numeric step keys under 'route_steps'
+- Numeric step key sequence is contiguous and starts at '1'
+- Each route step includes 'read:', 'expected_context:', 'step_reason:', and 'task:'
+- 'read:' a reference to the target file, resource, url, etc. to read
+- 'expected_context:' defines what knowledge should be obtained after reading
+- 'step_reason:' defines why this step exists and why it appears at this position in the sequence
+- 'task:' defines the concrete action/decision to perform using that step's context
+- Every 'read:' reference resolves
+- Route replay has no missing prerequisite context
+
+[ValidateAtlas]:
+- AGENTS.atlas.md is at docs/AGENTS_files/AGENTS.atlas.md
+- Each listed map or route exists
+- Each listed map path points under docs/AGENTS_files/maps/
+- Each listed route path points under docs/AGENTS_files/routes/
+- Each entry has a one-line context label
+- Deleted or renamed maps/routes are removed
+
+[ValidateEconomy]:
+- Duplicate sibling rules removed when ancestor inheritance is sufficient
+- Unused references removed
+- Maps/routes created only for repeated, concrete workflows
+- Artifacts remain small enough to load quickly during task setup
+
+[Output]:
+- Files created
+- Files updated
+- Files deleted
+- Why each change improves context resolution
+- Unresolved uncertainties:
+  - Missing parent file
+  - Unknown scope owner
+  - Absent external spec
+
+Task:
+1. Classify required [Artifact]
+2. Apply [Standard]
+3. Confirm validation of [DirectoryContext]
+4. Confirm validation of [ValidateTree]
+5. Confirm validation of [ValidateMap]
+6. Confirm validation of [ValidateRoute]
+7. Confirm validation of [ValidateAtlas]
+8. Confirm validation of [ValidateEconomy]
+9. Produce [Output]
