@@ -25,7 +25,7 @@ Context:
   - Use to expose discoverable maps and routes
 
 [DirectoryContext]:
-- references/directory-structure-context.md
+- references/directory-structure-context.txt
 
 [ValidateTree]:
 - Each AGENTS.md contains 'node:', 'parent:', 'path:', 'children:'
