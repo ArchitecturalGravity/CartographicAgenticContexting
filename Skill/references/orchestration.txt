@@ -49,7 +49,9 @@ Import:
 - Use [Atlas] shape to centralize [Map] and [Route] discovery
 
 [AtlasFlow]:
-- Generate or modify atlas based on [MapGeneration] and [RouteGeneration]
+1. Discover and read existing map and route files
+2. Follow [AtlasGeneration] to create or update the Atlas:
+  - Index each map and route
 
 Task:
 1. Apply [Standard]
