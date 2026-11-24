@@ -49,7 +49,7 @@ Import:
 - Use [Atlas] shape to centralize [Map] and [Route] discovery
 
 [AtlasFlow]:
-1. Discover and read existing map and route files
+1. Discover and read all map and route files
 2. Follow [AtlasGeneration] to create or update the Atlas:
   - Index each map and route
 
