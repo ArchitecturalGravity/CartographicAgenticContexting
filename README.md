@@ -428,7 +428,7 @@ Root context
 - Map and Route indexing belongs to the Context Atlas
 - Repeatable contextual priming belongs to Context Routes
 
-## Token Savings
+## Theoretical Token Savings
 
 The primary token savings come from avoiding broad, repeated context loading. Instead of pulling every root-level instruction, architecture note, sibling package convention, validation rule, and prior example into every task, an agent can resolve the relevant Context Tree chain and then follow only the maps or routes that match the current operating context.
 
