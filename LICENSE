@@ -1,4 +1,4 @@
-Cartographic Agentic Contexting Attribution License 1.0
+Cartographic Agentic Contexting Attribution License 1.1
 
 Copyright © 2026 Architectural Gravity LLC.
 Cartographic Agentic Contexting (CAC) by ArchitecturalGravity
@@ -14,15 +14,19 @@ retains its own terms.
 
 2. Permission
 
-Subject to the attribution condition below, the copyright holders grant
-everyone a worldwide, nonexclusive, royalty-free license for the duration
-of copyright to use, copy, modify, translate, combine, publish, distribute,
-display and perform the covered material for any purpose. You may give
-away or sell original or modified copies, in source, compiled or other
-form. Each recipient receives this permission directly from the copyright
-holders. You may license your own contributions separately.
+Subject to the conditions in section 3, the copyright holders grant
+everyone a worldwide, nonexclusive, royalty-free license to use, copy,
+modify, translate, combine, publish, distribute, display and perform the
+covered material for any purpose. You may give away or sell original or
+modified copies, in source, compiled or other form. Each recipient
+receives this permission directly from the copyright holders. You may
+license your own contributions separately.
 
-3. Attribution is required when sharing
+The permissions granted under this license are irrevocable for the
+duration of copyright, subject to continued compliance with its
+conditions.
+
+3. Attribution and license availability when sharing
 
 Whenever you give others a copy or make the material available to the
 public, you must provide a clear, readable credit identifying
@@ -41,27 +45,39 @@ Place the credit in the material itself or in credits, a README, a
 license file, documentation or a caption that accompanies it and is
 readily accessible to recipients. For an audio-only presentation, speak
 the credit clearly. A bare link, hidden metadata or version history alone
-is insufficient. You may credit your changes, but you may not replace,
-conceal or misrepresent the original credit.
+is insufficient for attribution. You may credit your changes, but you
+may not replace, conceal or misrepresent the original credit.
 
-One credit can cover all CAC material distributed together. A component
-shared separately must carry its own accompanying credit. Including this
-license with a copy satisfies the condition if the credit at the top is
-readily accessible to recipients.
+When sharing covered material, you must also provide a copy of this
+license or a readily accessible link to its full text, where reasonably
+practicable.
+
+One credit and one license copy or link can cover all CAC material
+distributed together. Apply these requirements separately to each
+component you share on its own. Including this license with a copy
+satisfies both requirements if the credit at the top is readily
+accessible to recipients.
 
 4. Scope and other rights
 
 You do not have to publish private changes, share source code or apply
 this license to a larger work. Using the skill or independently applying
-the CAC method does not by itself trigger attribution. The condition
-applies to shared output to the extent it copies or adapts protected CAC
-material. Nothing here restricts uses that the law permits independently
-of this license.
+the CAC method does not by itself trigger the requirements in section 3.
+Those requirements apply to shared output only to the extent it copies
+or adapts protected CAC material. Nothing here restricts uses that the
+law permits independently of this license.
 
 This license grants no patent or trademark rights and gives no permission
 to claim that ArchitecturalGravity endorses a modification or product.
 
-5. Warranty and liability
+5. Termination and reinstatement
+
+Your rights under this license terminate automatically upon violation
+of its conditions. Those rights are automatically reinstated if you
+remedy the violation within 30 days of discovering it, without prejudice
+to remedies for the prior violation.
+
+6. Warranty and liability
 
 To the extent permitted by law, the material is provided as is, without
 express or implied warranties, including warranties of merchantability,
