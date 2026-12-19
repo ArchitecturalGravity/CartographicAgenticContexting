@@ -1,7 +1,5 @@
 # Cartographic Agentic Contexting — CAC
 
-Created by the [Architectural Gravity project](https://github.com/ArchitecturalGravity/ArchitecturalGravity) · [Licensing](LICENSING.md) · [Attribution](ATTRIBUTION.md)
-
 <p align="center">
   <img alt="Landscape" src="./Images/LandscapeSM.png"/>
 </p>
@@ -484,13 +482,3 @@ The example includes:
 - small application files that give the context artifacts something concrete to describe
 
 Use this example to see how the framework can be applied across a small repository.
-
-## Licensing and attribution
-
-The guide, original illustrations, templates, [agent skill](Skill/) and reference prompts are licensed under [Creative Commons Attribution 4.0 International](LICENSE). This includes the Markdown context files in the example repository.
-
-When sharing these materials, credit the Architectural Gravity project and indicate any changes. See [ATTRIBUTION.md](ATTRIBUTION.md) for suggested credit.
-
-The [example software](CartographedRepoExample/) uses the [Apache License 2.0](CartographedRepoExample/LICENSE). See its [NOTICE](CartographedRepoExample/NOTICE) and the [full licensing guide](LICENSING.md).
-
-Copyright © 2026 Architectural Gravity LLC.
