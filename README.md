@@ -1,6 +1,6 @@
 # Cartographic Agentic Contexting — CAC
 
-Created by the [Architectural Gravity project](https://github.com/ArchitecturalGravity/ArchitecturalGravity) · [Licensing](LICENSING.md) · [Attribution](ATTRIBUTION.md)
+You can freely use, modify and redistribute CAC, including in commercial projects. When sharing CAC materials, credit [ArchitecturalGravity](https://github.com/ArchitecturalGravity) and follow the [applicable license](LICENSING.md). See [attribution examples](ATTRIBUTION.md).
 
 <p align="center">
   <img alt="Landscape" src="./Images/LandscapeSM.png"/>
@@ -489,8 +489,8 @@ Use this example to see how the framework can be applied across a small reposito
 
 The guide, original illustrations, templates, [agent skill](Skill/) and reference prompts are licensed under [Creative Commons Attribution 4.0 International](LICENSE). This includes the Markdown context files in the example repository.
 
-When sharing these materials, credit the Architectural Gravity project and indicate any changes. See [ATTRIBUTION.md](ATTRIBUTION.md) for suggested credit.
+When you share these materials, credit ArchitecturalGravity, keep the supplied notices and indicate any changes. The [attribution guide](ATTRIBUTION.md) includes the source and license links in a credit you can copy.
 
-The [example software](CartographedRepoExample/) uses the [Apache License 2.0](CartographedRepoExample/LICENSE). See its [NOTICE](CartographedRepoExample/NOTICE) and the [full licensing guide](LICENSING.md).
+The [example software](CartographedRepoExample/) uses the [Apache License 2.0](CartographedRepoExample/LICENSE). When redistributing it, include the license, mark modified files and preserve applicable notices, including the ArchitecturalGravity credit in [NOTICE](CartographedRepoExample/NOTICE).
 
 Copyright © 2026 Architectural Gravity LLC.

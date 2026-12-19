@@ -54,10 +54,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Licensing and attribution
 
-The example software, including its tests, scripts, HTML, package files and JSON fixture, is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for the software attribution.
+The example software, including its tests, scripts, HTML, package files and JSON fixture, is licensed under the [Apache License 2.0](LICENSE). When redistributing it, include the license, mark modified files and preserve applicable notices, including the ArchitecturalGravity credit in [NOTICE](NOTICE).
 
-All Markdown in this example, including this README, `AGENTS.md` files, maps, routes and the atlas, is licensed under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0). When sharing these materials, credit the Architectural Gravity project and indicate any changes.
+All project-authored Markdown in this example, including this README, `AGENTS.md` files, maps, routes and the atlas, is licensed under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0). When you share these materials, credit [ArchitecturalGravity](https://github.com/ArchitecturalGravity), retain the supplied notices and indicate any changes. Include the license or a link to it, and link to the source where reasonably practicable.
 
-> [Cartographic Agentic Contexting](https://github.com/ArchitecturalGravity/CartographicAgenticContexting) by the Architectural Gravity project. Copyright © 2026 Architectural Gravity LLC. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> [Cartographic Agentic Contexting](https://github.com/ArchitecturalGravity/CartographicAgenticContexting) by [ArchitecturalGravity](https://github.com/ArchitecturalGravity). Copyright © 2026 Architectural Gravity LLC. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 See the [project attribution guide](https://github.com/ArchitecturalGravity/CartographicAgenticContexting/blob/main/ATTRIBUTION.md) for guidance on adaptations.

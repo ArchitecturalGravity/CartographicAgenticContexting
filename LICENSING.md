@@ -2,7 +2,9 @@
 
 # Licensing for Cartographic Agentic Contexting
 
-The [Architectural Gravity project](https://github.com/ArchitecturalGravity/ArchitecturalGravity) created Cartographic Agentic Contexting (CAC). Copyright © 2026 Architectural Gravity LLC.
+The licenses below let you use, modify and redistribute Cartographic Agentic Contexting (CAC) without paying royalties or requesting separate permission. This includes commercial use.
+
+The [Architectural Gravity project](https://github.com/ArchitecturalGravity/ArchitecturalGravity) uses [ArchitecturalGravity](https://github.com/ArchitecturalGravity) for attribution. Copyright © 2026 Architectural Gravity LLC.
 
 ## Which license applies?
 
@@ -18,7 +20,7 @@ For example, if you adapt a context map and publish it with an application, the 
 
 ## Sharing CAC materials
 
-For material covered by Creative Commons Attribution 4.0 International, credit the **Architectural Gravity project**. See [ATTRIBUTION.md](ATTRIBUTION.md) for suggested wording and guidance on adaptations.
+When you share original or adapted CC BY 4.0 materials, credit [ArchitecturalGravity](https://github.com/ArchitecturalGravity), retain the supplied notices and indicate any changes. Include a copy of the license or a link to it, and link to the source where reasonably practicable. See [ATTRIBUTION.md](ATTRIBUTION.md) for examples.
 
 When redistributing the example software, include the [Apache License 2.0](CartographedRepoExample/LICENSE), mark changed files and preserve applicable notices, including the [NOTICE](CartographedRepoExample/NOTICE) attribution, as described in section 4 of that license.
 
